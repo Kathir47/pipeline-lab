@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name:  pipeline-lab
+  labels:
+    app:  pipeline-lab
+spec:
+  selector:
+    matchLabels:
+      app: pipeline-lab
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app:  pipeline-lab
+    spec:
+      # initContainers:
+        # Init containers are exactly like regular containers, except:
+          # - Init containers always run to completion.
+          # - Each init container must complete successfully before the next one starts.
+      containers:
+      - name:  pipeline-lab
+        image:  kathir47/pipeline-lab:49b9a42
+        resources:
+          requests:
+            cpu: 100m
+            memory: 100Mi
+          limits:
+            cpu: 100m
+            memory: 100Mi
+        ports:
+        - containerPort:  80
+          name:  pipeline-lab
