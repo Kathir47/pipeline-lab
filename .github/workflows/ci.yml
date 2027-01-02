@@ -3,6 +3,8 @@ name: CI
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
 
 jobs:
   build:
@@ -25,11 +27,13 @@ jobs:
           ignore-unfixed: true
           exit-code: "1"
       - name: Log in to Docker Hub
+        if: github.event_name == 'push'
         env:
           DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
         run: echo "$DOCKERHUB_TOKEN" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
 
       - name: Tag and push
+        if: github.event_name == 'push'
         run: |
           docker tag kathir47/pipeline-lab:ci kathir47/pipeline-lab:${GITHUB_SHA::7}
           docker push kathir47/pipeline-lab:${GITHUB_SHA::7}
