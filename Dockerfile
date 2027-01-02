@@ -1,4 +1,4 @@
 FROM nginx:1.27-alpine
-WORKDIR /index.htm /usr/share/nginx/html
-COPY . .
+WORKDIR /usr/share/nginx/html
+COPY index.htm .
 RUN apk update && apk upgrade
